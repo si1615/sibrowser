@@ -45,7 +45,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install PyQt6 PyQt6-WebEngine pyinstaller
 
-      - name: Build with PyInstaller
+      - name: Build with PyInstaller (Unix)
+        if: runner.os != 'Windows'
         run: |
           python -m PyInstaller --windowed \
             --hidden-import=PyQt6.QtWebEngineWidgets \
@@ -54,6 +55,11 @@ jobs:
             --hidden-import=PyQt6.QtGui \
             --hidden-import=PyQt6.QtWidgets \
             --name="SiBrowser" sibrowser.py
+
+      - name: Build with PyInstaller (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          python -m PyInstaller --windowed --hidden-import=PyQt6.QtWebEngineWidgets --hidden-import=PyQt6.QtWebEngineCore --hidden-import=PyQt6.QtCore --hidden-import=PyQt6.QtGui --hidden-import=PyQt6.QtWidgets --name="SiBrowser" sibrowser.py
 
       - name: Upload built app
         uses: actions/upload-artifact@v4
