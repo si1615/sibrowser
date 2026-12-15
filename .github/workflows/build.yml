@@ -1,4 +1,4 @@
-name: Build SiBrowser (macOS, Windows, Linux)
+name: Build SiBrowser (Windows, Linux)
 
 on:
   push:
@@ -13,9 +13,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-latest
-            artifact_name: SiBrowser-macOS
-            dist_path: dist/SiBrowser.app
           - os: windows-latest
             artifact_name: SiBrowser-Windows
             dist_path: dist/SiBrowser
